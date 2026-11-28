@@ -1,4 +1,4 @@
-# UA Promo Publisher 1.0.3
+# UA Promo Publisher 1.0.4
 
 Author: UAServer  
 Plugin page: https://uaserver.pp.ua/ua-promo-publisher  
