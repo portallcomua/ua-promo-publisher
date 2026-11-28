@@ -1,0 +1,39 @@
+name: Build and release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ua-promo-publisher.php'
+      - 'README.md'
+      - 'readme.txt'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax check
+        run: php -l ua-promo-publisher.php
+      - name: Build ZIP
+        run: |
+          mkdir -p build/ua-promo-publisher
+          cp ua-promo-publisher.php README.md readme.txt build/ua-promo-publisher/
+          cd build && zip -r ../ua-promo-publisher.zip ua-promo-publisher && cd ..
+          unzip -t ua-promo-publisher.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ua-promo-publisher-1.0.0
+          path: ua-promo-publisher.zip
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: UA Promo Publisher 1.0.0
+          target_commitish: main
+          files: ua-promo-publisher.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
