@@ -1,4 +1,4 @@
-# UA Promo Publisher 1.0.1
+# UA Promo Publisher 1.0.3
 
 Author: UAServer  
 Plugin page: https://uaserver.pp.ua/ua-promo-publisher  
@@ -20,8 +20,13 @@ External websites have different login systems, forms, anti-spam policies and Ja
 
 WordPress.org prohibits spam and harassment. Follow community posting rules.
 
-## Freemius
-Create the product in Freemius, download the official SDK and paste the product-specific generated snippet into the main plugin file. Product credentials are not fabricated. Keep secret keys private. Documentation: https://freemius.com/help/documentation/wordpress/integration-with-sdk/
+## Freemius / UA Project Manager Pay Box
+No Freemius SDK is bundled. When UA Project Manager is active on the same WordPress site, UA Promo Publisher registers a Pay Box service with slug `ua-promo-publisher`. Configure the Freemius Product ID, Plan ID and Product Secret Key in UA Project Manager → Pay Box → Services. The manager generates or stores the Checkout URL and keeps secret credentials server-side.
+
+The plugin settings page displays the hosted checkout link when the manager reports a configured, enabled service. The shortcode `[ua_promo_publisher_payment]` displays the same payment button on a public page. Configure the Freemius webhook using the endpoint displayed on the plugin settings page:
+`/wp-json/upb/v1/freemius/webhook/{service_id}`
+
+The manager validates signed Freemius webhooks. A successful redirect/checkout return alone is not treated as proof of payment. UA Promo Publisher does not currently gate individual features by license status; this integration exposes the manager's checkout link and leaves payment/license records in UA Project Manager.
 
 ## Updates
 GitHub Actions packages the plugin as ua-promo-publisher.zip and publishes a versioned release when the plugin version is updated and pushed to main.
