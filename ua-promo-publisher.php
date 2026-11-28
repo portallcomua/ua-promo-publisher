@@ -3,7 +3,7 @@
  * Plugin Name: UA Promo Publisher
  * Plugin URI: https://uaserver.pp.ua/ua-promo-publisher
  * Description: Promotion resources, campaigns, link checks and publication tracking.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: UAServer
  * Author URI: https://uaserver.pp.ua
  * License: GPL-2.0-or-later
@@ -11,7 +11,7 @@
  * Update URI: https://github.com/portallcomua/ua-promo-publisher/
  */
 if (!defined('ABSPATH')) exit;
-define('UAPP_VERSION','1.0.0');
+define('UAPP_VERSION','1.0.1');
 define('UAPP_REPO','portallcomua/ua-promo-publisher');
 final class UA_Promo_Publisher {
  const CRON='uapp_daily_link_check';

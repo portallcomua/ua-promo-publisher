@@ -4,7 +4,7 @@ Tags: promotion, marketing, directory, forum, campaigns
 Requires at least: 6.2
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,5 +26,8 @@ External websites have different login, CAPTCHA and anti-spam systems. This vers
 Upload the ZIP in Plugins > Add New > Upload Plugin, then activate.
 
 == Changelog ==
+= 1.0.1 =
+Improve bilingual admin interface and version-aware release workflow.
+
 = 1.0.0 =
 Initial release.
