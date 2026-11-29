@@ -1,50 +1,66 @@
 # UA Promo Publisher
 
-**UA Promo Publisher** helps manage product-promotion destinations and campaigns from WordPress.
+UA Promo Publisher manages promotion destinations, campaign outreach and publication results from WordPress.
 
-- Promotion resources grouped by platform/category.
-- Link availability checks with safe HTTP requests and redirect validation.
-- Campaigns with per-destination publication status and moderator notes.
-- Ukrainian and English administration interface (automatic language detection or manual selection).
-- Optional checkout button through UA Project Manager Pay Box; Freemius credentials remain in the central manager.
-- Campaign-to-mailing bridge for UA Project Manager: select a saved campaign on the Project Manager mailing page to prefill a mailing draft.
-- GitHub Releases updater integrated with the native WordPress plugin updater.
+## Features
+
+- Resource directory with category, destination URL, contact email and contact person.
+- Per-resource and bulk URL checks with HTTP status, diagnostic message and last-checked date.
+- Clear green **Verified** state for successful link checks; restricted and failed checks are distinguished.
+- Campaign creation with project link, email subject and message templates.
+- Per-resource personalized email outreach through WordPress `wp_mail()`.
+- Queue sends in small batches (5 emails per run) and schedules subsequent batches through WP-Cron.
+- Retry failed email handoffs without resending messages already marked as sent.
+- Separate email and publication statuses for every resource.
+- Per-resource report: published, rejected, pending/action required, email sent or email failed.
+- Published URL opens in a new browser tab; moderator response/rejection reason is retained.
+- Ukrainian and English administration interface.
+- Optional UA Project Manager Pay Box checkout integration.
+- GitHub Releases updater using the stable latest-download ZIP URL.
 
 ## Installation
 
-1. Download the latest ZIP from [GitHub Releases](https://github.com/portallcomua/ua-promo-publisher/releases/latest).
+1. Download the ZIP from [GitHub Releases](https://github.com/portallcomua/ua-promo-publisher/releases/latest).
 2. In WordPress open **Plugins → Add New Plugin → Upload Plugin**.
-3. Upload ua-promo-publisher.zip, install and activate.
-4. Open **Promo Publisher** in the WordPress administration menu.
+3. Upload `ua-promo-publisher.zip`, install and activate.
+4. Open **Promo Publisher → Resources** and add contact email addresses where appropriate.
 
-The plugin creates its own database tables on activation. Existing campaign data and settings are stored in the database and are not removed by plugin updates.
+## Campaign and mailing workflow
+
+1. Add resources and their legitimate business/editorial contact addresses.
+2. Check individual links or run a bulk check. Review each result, HTTP status and diagnostic.
+3. Create a campaign, select destinations, and compose the email subject/body. Available placeholders:
+   - `{contact_name}`
+   - `{site_name}`
+   - `{project_name}`
+   - `{project_url}`
+   - `{resource_url}`
+4. Review the selected recipients and start the mailing. WordPress sends at most five messages per queue run; WP-Cron schedules further batches.
+5. Review the report for every resource. Email handoff and publication result are separate. Update each publication to **Published**, **Rejected**, or a pending state, add the published URL and moderator response.
+6. Published URLs open in a new tab from the report.
+
+**Important:** A successful `wp_mail()` result means WordPress handed the message to its configured mail transport. It does not prove inbox delivery. Configure a reliable SMTP/mail transport and test it before a campaign. Use only relevant, legitimate contact addresses and comply with applicable privacy, anti-spam and site-specific rules. The plugin does not bypass CAPTCHA, login, moderation or submission restrictions, and does not automatically publish content to third-party sites.
+
+## UA Project Manager
+
+UA Project Manager code is not modified by this plugin release. A deeper shared contacts-and-mailings integration can be completed after the manager's current code work is finished.
 
 ## Updating
 
-Updates are delivered through GitHub Releases and WordPress's native updater. Open **Dashboard → Updates** or **Plugins**, check for updates and use **Update now**. The settings page also provides a manual GitHub release check.
+Updates are delivered through GitHub Releases and WordPress's native updater. Use **Dashboard → Updates** or the manual check on the plugin settings page.
 
-The update package uses the permanent URL:
+Stable package URL:
 
 `https://github.com/portallcomua/ua-promo-publisher/releases/latest/download/ua-promo-publisher.zip`
 
-## UA Project Manager mailing integration
-
-When both plugins are active on the same WordPress site, open **UA Project Manager → Розсилки проєктів**. The UA Promo Publisher panel lets an authorized manager select a saved campaign and prefill the mailing name, subject and message. Review the draft, choose the recipient source and send it using Project Manager. The bridge does not send email automatically.
-
-## Publication workflow
-
-1. Add or review destinations under **Promo Publisher → Resources**.
-2. Create a campaign and select the destinations.
-3. Open each destination's submission form and complete any required login, CAPTCHA, moderation or confirmation manually.
-4. Track the result in the campaign history, including the published URL and moderator response.
-
-The plugin does not bypass CAPTCHA, account login, moderation or destination-specific anti-spam rules. Link checks indicate HTTP availability, not whether a site accepts submissions.
+Existing resources, campaigns and reports are preserved during updates; the database schema is upgraded in the background on the next WordPress admin request.
 
 ## Requirements
 
 - WordPress 6.0+
 - PHP 7.4+
-- Optional: UA Project Manager for Pay Box and mailing integration.
+- WP-Cron enabled or a real server cron calling wp-cron.php
+- A working WordPress mail transport (SMTP recommended)
 
 ## Author
 
