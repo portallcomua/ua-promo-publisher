@@ -1,39 +1,48 @@
 === UA Promo Publisher ===
 Contributors: uaserver
-Tags: promotion, marketing, directory, forum, campaigns
-Requires at least: 6.2
-Tested up to: 6.9
+Tags: promotion, campaigns, marketing, links, publishing
+Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage promotion resources and publication campaigns for WordPress, Joomla, software and apps.
+Manage promotion resources, campaigns, publication tracking and mailing drafts.
 
-== Features ==
-* Categorized destination library.
-* Add, edit and delete destinations.
-* Individual and bulk URL checks and daily scheduled checks.
-* Campaigns with per-destination status.
-* Published URL and moderator reply/rejection reason.
-* Ukrainian and English language selection.
-* GitHub Releases updater.
+== Description ==
 
-== Important ==
-External websites have different login, CAPTCHA and anti-spam systems. This version opens destination forms and tracks the workflow; users complete authentication and confirm submission. It does not bypass access controls.
+UA Promo Publisher organizes promotion destinations and campaign workflows in WordPress.
 
-== Payment integration ==
-No Freemius SDK is bundled. When UA Project Manager is active on the same site, the plugin registers a Pay Box service with slug ua-promo-publisher. Configure Product ID, Plan ID and Product Secret Key in UA Project Manager > Pay Box > Services. The plugin displays the hosted checkout link and provides the [ua_promo_publisher_payment] shortcode. The manager validates signed Freemius webhooks and keeps secret credentials server-side.
+Features:
+* Promotion resources with categories and destination links.
+* Safe HTTP link checks.
+* Campaign creation and publication status tracking.
+* Published URLs and moderator response notes.
+* Ukrainian and English administration interface.
+* Optional UA Project Manager Pay Box checkout integration.
+* Campaign-to-mailing draft bridge for UA Project Manager.
+* GitHub Releases updates through the native WordPress updater.
+
+CAPTCHA, login, moderation and final submission remain under the user's control. The plugin does not send unsolicited promotional messages automatically.
 
 == Installation ==
-Upload the ZIP in Plugins > Add New > Upload Plugin, then activate.
+
+1. Upload the plugin ZIP through Plugins > Add New Plugin > Upload Plugin.
+2. Install and activate UA Promo Publisher.
+3. Open Promo Publisher in the administration menu.
+
+== Updating ==
+
+The plugin checks GitHub Releases and offers updates through WordPress. Existing plugin settings and campaign records are preserved during updates.
 
 == Changelog ==
+
+= 1.1.1 =
+* Improved GitHub Releases updater and added manual update check.
+* Added campaign-to-mailing draft integration with UA Project Manager.
+* Hardened destination URL checks and redirect handling.
+* Fixed resource type selection when editing.
+* Improved PHP compatibility checks in release automation.
+
 = 1.0.4 =
-Connect Freemius hosted checkout to UA Project Manager Pay Box; add payment shortcode and webhook endpoint display.
-
-= 1.0.2 =
-Initial UA Project Manager Pay Box checkout bridge.
-
-= 1.0.0 =
-Initial release.
+* Improved Pay Box service lookup.
