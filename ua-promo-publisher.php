@@ -303,7 +303,7 @@ final class UA_Promo_Publisher {
                 $code = (int)wp_remote_retrieve_response_code($response);
                 $message = $code ? sprintf(self::t('Сервер відповів кодом HTTP %d.','Server responded with HTTP %d.'), $code) : self::t('Сервер не повернув HTTP-код.','Server returned no HTTP status code.');
                 if ($code >= 200 && $code < 400) $status = 'ok';
-                elseif (in_array($code, array(401,403,404,405,407,408,429), true)) $status = 'restricted';
+                elseif (in_array($code, array(401,403,405,407,429), true)) $status = 'restricted';
                 else $status = 'error';
             }
         }
