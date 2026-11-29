@@ -14,6 +14,7 @@ if (!defined('ABSPATH')) exit;
 
 define('UAPP_VERSION', '1.3.1');
 define('UAPP_REPO', 'portallcomua/ua-promo-publisher');
+// Release 1.3.1 archive includes the current bilingual installation documentation.
 
 final class UA_Promo_Publisher {
     const SCHEMA = '1.3.0';
