@@ -34,6 +34,7 @@ final class UA_Promo_Publisher {
     public static function init() {
         add_action('admin_menu', array(__CLASS__, 'menu'));
         add_action('admin_init', array(__CLASS__, 'maybe_upgrade'));
+        add_action('admin_init', array(__CLASS__, 'register_payment_service'), 30);
         add_action('admin_post_uapp_save_resource', array(__CLASS__, 'save_resource'));
         add_action('admin_post_uapp_delete_resource', array(__CLASS__, 'delete_resource'));
         add_action('admin_post_uapp_check', array(__CLASS__, 'check'));
@@ -576,6 +577,18 @@ final class UA_Promo_Publisher {
     private static function redirect($page, $message) {
         wp_safe_redirect(add_query_arg('msg', rawurlencode($message), admin_url('admin.php?page='.$page)));
         exit;
+    }
+
+    public static function register_payment_service() {
+        if (!current_user_can('manage_options') || !class_exists('\\\\UAPM\\\\PayBox\\\\UPB_Services')) return;
+        $class = '\\\\UAPM\\\\PayBox\\\\UPB_Services';
+        if (!$class::by_slug('ua-promo-publisher')) {
+            $class::register('ua-promo-publisher', 'UA Promo Publisher', array(
+                'service_type'=>'license',
+                'description'=>'UA Promo Publisher PRO — promotion campaigns and publication tracking.',
+                'enabled'=>1
+            ));
+        }
     }
 
     private static function payment_service() {
