@@ -1,6 +1,6 @@
 # UA Promo Publisher
 
-Prepare, submit and track listings on directories, classified boards and relevant communities from WordPress. Current release: **1.3.1**.
+Prepare, submit and track listings on directories, classified boards and relevant communities from WordPress. Current release: **1.3.2**. The full predefined 20-destination catalogue from the earlier version is restored; existing sites receive only missing entries during upgrade.
 
 ## Features
 
