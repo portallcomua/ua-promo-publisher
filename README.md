@@ -1,66 +1,68 @@
 # UA Promo Publisher
 
-UA Promo Publisher manages promotion destinations, campaign outreach and publication results from WordPress.
+Prepare, submit and track listings on directories, classified boards and relevant communities from WordPress.
 
 ## Features
 
-- Resource directory with category, destination URL, contact email and contact person.
-- Per-resource and bulk URL checks with HTTP status, diagnostic message and last-checked date.
-- Clear green **Verified** state for successful link checks; restricted and failed checks are distinguished.
-- Campaign creation with project link, email subject and message templates.
-- Per-resource personalized email outreach through WordPress `wp_mail()`.
-- Queue sends in small batches (5 emails per run) and schedules subsequent batches through WP-Cron.
-- Retry failed email handoffs without resending messages already marked as sent.
-- Separate email and publication statuses for every resource.
-- Per-resource report: published, rejected, pending/action required, email sent or email failed.
-- Published URL opens in a new browser tab; moderator response/rejection reason is retained.
+- Create reusable listings with a title, description and destination URL.
+- Personal **Contact email for listings** setting. It is blank by default; every site owner enters their own email.
+- Manage destination websites, submission URLs, categories and instructions.
+- Check destination link availability and review HTTP diagnostics.
+- **Guided/manual submission:** prepare copy-ready listing content and open the destination's submission page.
+- **Destination-specific API:** send JSON only when a destination provides a compatible documented API endpoint.
+- Track each destination separately: action required, submitted, pending moderation, published, rejected or failed.
+- Save the real publication URL and moderator notes.
 - Ukrainian and English administration interface.
 - Optional UA Project Manager Pay Box checkout integration.
-- GitHub Releases updater using the stable latest-download ZIP URL.
+- GitHub Releases updater using the permanent latest-download ZIP URL.
 
 ## Installation
 
 1. Download the ZIP from [GitHub Releases](https://github.com/portallcomua/ua-promo-publisher/releases/latest).
 2. In WordPress open **Plugins → Add New Plugin → Upload Plugin**.
 3. Upload `ua-promo-publisher.zip`, install and activate.
-4. Open **Promo Publisher → Resources** and add contact email addresses where appropriate.
+4. Open **Promo Publisher → Settings** and enter your own contact email if you want it included in listings. The field is empty by default.
+5. Open **Promo Publisher → Destinations** and review or add the websites where you want to publish.
+6. Create a listing, select destinations and use the action shown for each destination.
 
-## Campaign and mailing workflow
+## Publishing methods
 
-1. Add resources and their legitimate business/editorial contact addresses.
-2. Check individual links or run a bulk check. Review each result, HTTP status and diagnostic.
-3. Create a campaign, select destinations, and compose the email subject/body. Available placeholders:
-   - `{contact_name}`
-   - `{site_name}`
-   - `{project_name}`
-   - `{project_url}`
-   - `{resource_url}`
-4. Review the selected recipients and start the mailing. WordPress sends at most five messages per queue run; WP-Cron schedules further batches.
-5. Review the report for every resource. Email handoff and publication result are separate. Update each publication to **Published**, **Rejected**, or a pending state, add the published URL and moderator response.
-6. Published URLs open in a new tab from the report.
+### Guided/manual submission
 
-**Important:** A successful `wp_mail()` result means WordPress handed the message to its configured mail transport. It does not prove inbox delivery. Configure a reliable SMTP/mail transport and test it before a campaign. Use only relevant, legitimate contact addresses and comply with applicable privacy, anti-spam and site-specific rules. The plugin does not bypass CAPTCHA, login, moderation or submission restrictions, and does not automatically publish content to third-party sites.
+For destinations without a supported API, the plugin prepares the title, description, URL and contact email in a copy-ready field and provides the destination's submission link. Complete any required form fields and submit the listing on that site.
 
-## UA Project Manager
+### Destination-specific JSON API
 
-UA Project Manager code is not modified by this plugin release. A deeper shared contacts-and-mailings integration can be completed after the manager's current code work is finished.
+Choose API only when the destination documents an endpoint for creating listings. Configure the API URL and optional Bearer token for that destination. The plugin sends JSON fields:
+
+- `title`
+- `description`
+- `url`
+- `contact_email`
+- `site_name`
+
+An HTTP 2xx response is recorded as **Submitted**, not **Published**. Verify the actual public listing page before marking it Published.
+
+**Important:** There is no universal method that can automatically publish to every external board. Sites use different forms, APIs, logins, CAPTCHA and moderation rules. The plugin does not bypass those controls. Do not configure a normal webpage or login URL as an API endpoint.
+
+## Contact email
+
+The email field in **Settings → Contact email for listings** is intentionally blank by default. Each WordPress site owner enters their own address. It is listing contact information, not an email mailing or marketing campaign.
 
 ## Updating
 
-Updates are delivered through GitHub Releases and WordPress's native updater. Use **Dashboard → Updates** or the manual check on the plugin settings page.
+Updates are delivered through GitHub Releases and WordPress's native updater.
 
 Stable package URL:
 
 `https://github.com/portallcomua/ua-promo-publisher/releases/latest/download/ua-promo-publisher.zip`
 
-Existing resources, campaigns and reports are preserved during updates; the database schema is upgraded in the background on the next WordPress admin request.
+Existing destination and listing data are preserved during schema upgrades.
 
 ## Requirements
 
 - WordPress 6.0+
 - PHP 7.4+
-- WP-Cron enabled or a real server cron calling wp-cron.php
-- A working WordPress mail transport (SMTP recommended)
 
 ## Author
 
