@@ -5,13 +5,15 @@ on:
     branches: [main]
     paths:
       - 'ua-promo-publisher.php'
-      - 'README.md'
-      - 'readme.txt'
       - '.github/workflows/release.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: uapp-release-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint:
