@@ -3,7 +3,7 @@
  * Plugin Name: UA Promo Publisher
  * Plugin URI: https://uaserver.pp.ua/ua-promo-publisher
  * Description: Prepare, submit and track listings on directories, classified boards and communities.
- * Version: 1.3.1
+ * Version: 1.3.2
  * Author: UAServer
  * Author URI: https://uaserver.pp.ua
  * License: GPL-2.0-or-later
@@ -12,12 +12,12 @@
  */
 if (!defined('ABSPATH')) exit;
 
-define('UAPP_VERSION', '1.3.1');
+define('UAPP_VERSION', '1.3.2');
 define('UAPP_REPO', 'portallcomua/ua-promo-publisher');
 // Release 1.3.1 archive includes the current bilingual installation documentation.
 
 final class UA_Promo_Publisher {
-    const SCHEMA = '1.3.0';
+    const SCHEMA = '1.3.2';
     const CRON_CHECK = 'uapp_daily_link_check';
 
     public static function table($name) {
@@ -121,7 +121,10 @@ final class UA_Promo_Publisher {
     }
 
     public static function maybe_upgrade() {
-        if (get_option('uapp_schema_version') !== self::SCHEMA) self::schema();
+        if (get_option('uapp_schema_version') !== self::SCHEMA) {
+            self::schema();
+            self::seed();
+        }
     }
 
     public static function deactivate() {
@@ -131,22 +134,36 @@ final class UA_Promo_Publisher {
     public static function seed() {
         global $wpdb;
         $table = self::table('resources');
-        if ((int) $wpdb->get_var("SELECT COUNT(*) FROM $table")) return;
         $rows = array(
             array('WordPress.org — Submit a Plugin','wordpress','directory','https://wordpress.org/plugins/developers/add/','https://wordpress.org/plugins/','Official plugin submission; account and review required.'),
             array('WordPress.org — Plugin Support Forum','wordpress','forum','https://wordpress.org/support/forum/plugins/','https://wordpress.org/support/','Relevant support only; no promotional spam.'),
+            array('WordPress.org — Requests and Feedback','wordpress','forum','https://wordpress.org/support/forum/requests-and-feedback/','https://wordpress.org/support/','Relevant feedback and requests only.'),
+            array('WordPress Developer Handbook','wordpress','directory','https://developer.wordpress.org/plugins/','https://developer.wordpress.org/','Developer and submission documentation.'),
             array('WordPress Stack Exchange','wordpress','community','https://wordpress.stackexchange.com/questions/ask','https://wordpress.stackexchange.com/','Technical Q&A only; follow community rules.'),
+            array('WordPress.com Forums','wordpress','forum','https://wordpress.com/forums/','https://wordpress.com/','Check community posting rules.'),
+            array('WP Tavern','wordpress','community','https://wptavern.com/','https://wptavern.com/','Community news and discussion; check current rules.'),
+            array('Advanced WordPress Community','wordpress','community','https://advancedwordpress.org/','https://advancedwordpress.org/','Developer community; verify current participation options.'),
             array('Joomla Extensions Directory — Submit','joomla','directory','https://extensions.joomla.org/submit-an-extension/','https://extensions.joomla.org/','Official extension submission; review required.'),
+            array('Joomla Forum','joomla','forum','https://forum.joomla.org/','https://forum.joomla.org/','Choose relevant forum and follow its rules.'),
+            array('Joomla Stack Exchange','joomla','community','https://joomla.stackexchange.com/questions/ask','https://joomla.stackexchange.com/','Technical Q&A only.'),
+            array('Joomla Community Portal','joomla','community','https://community.joomla.org/','https://community.joomla.org/','Community resources and groups.'),
             array('SourceForge — Create Project','software','directory','https://sourceforge.net/create/','https://sourceforge.net/','Create a genuine software project listing.'),
             array('AlternativeTo','apps','directory','https://alternativeto.net/','https://alternativeto.net/','Suggest a genuine app alternative.'),
+            array('GitHub — New Repository','software','directory','https://github.com/new','https://github.com/','Publish source and project documentation.'),
             array('Product Hunt — Submit Product','apps','directory','https://www.producthunt.com/posts/new','https://www.producthunt.com/','Product launch submission; account and rules apply.'),
-            array('Hacker News — Submit','software','community','https://news.ycombinator.com/submit','https://news.ycombinator.com/','Submit useful projects; avoid repetitive promotion.')
+            array('Hacker News — Submit','software','community','https://news.ycombinator.com/submit','https://news.ycombinator.com/','Submit useful technical projects; avoid repetitive promotion.'),
+            array('Indie Hackers','apps','community','https://www.indiehackers.com/','https://www.indiehackers.com/','Founder community; follow self-promotion rules.'),
+            array('Reddit — WordPress','wordpress','community','https://www.reddit.com/r/Wordpress/','https://www.reddit.com/r/Wordpress/','Read subreddit rules before sharing.'),
+            array('Reddit — Joomla','joomla','community','https://www.reddit.com/r/joomla/','https://www.reddit.com/r/joomla/','Read subreddit rules before sharing.')
         );
         foreach ($rows as $row) {
+            $exists = (int) $wpdb->get_var($wpdb->prepare("SELECT id FROM $table WHERE submit_url=%s LIMIT 1", $row[3]));
+            if ($exists) continue;
             $wpdb->insert($table, array(
                 'title'=>$row[0], 'category'=>$row[1], 'kind'=>$row[2],
                 'submit_url'=>$row[3], 'home_url'=>$row[4], 'instructions'=>$row[5],
-                'publish_method'=>'guided', 'created_at'=>current_time('mysql'), 'updated_at'=>current_time('mysql')
+                'publish_method'=>'guided', 'active'=>1,
+                'created_at'=>current_time('mysql'), 'updated_at'=>current_time('mysql')
             ));
         }
     }
