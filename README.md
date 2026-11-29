@@ -1,35 +1,51 @@
-# UA Promo Publisher 1.0.4
+# UA Promo Publisher
 
-Author: UAServer  
-Plugin page: https://uaserver.pp.ua/ua-promo-publisher  
-Repository: https://github.com/portallcomua/ua-promo-publisher
+**UA Promo Publisher** helps manage product-promotion destinations and campaigns from WordPress.
 
-## Features
-- Resource categories: WordPress, Joomla, Software, Apps.
-- Initial directory of 20 communities and submission destinations.
-- Add, edit and delete resource entries and update changed URLs.
-- Individual and bulk link checks, plus daily scheduled checks.
-- Campaign creation with selected destinations.
-- Per-destination statuses: queued, action required, submitted, pending review, published, rejected and failed.
-- Published URL and moderator response/rejection reason fields.
-- Ukrainian and English interface setting.
-- GitHub Releases update checker.
+- Promotion resources grouped by platform/category.
+- Link availability checks with safe HTTP requests and redirect validation.
+- Campaigns with per-destination publication status and moderator notes.
+- Ukrainian and English administration interface (automatic language detection or manual selection).
+- Optional checkout button through UA Project Manager Pay Box; Freemius credentials remain in the central manager.
+- Campaign-to-mailing bridge for UA Project Manager: select a saved campaign on the Project Manager mailing page to prefill a mailing draft.
+- GitHub Releases updater integrated with the native WordPress plugin updater.
 
-## Submission automation and CAPTCHA
-External websites have different login systems, forms, anti-spam policies and JavaScript workflows. This release opens each destination form and tracks its status; the user completes login/CAPTCHA and confirms submission. It does not bypass CAPTCHA or claim universal automatic posting. Site-specific adapters can be added where permitted.
+## Installation
 
-WordPress.org prohibits spam and harassment. Follow community posting rules.
+1. Download the latest ZIP from [GitHub Releases](https://github.com/portallcomua/ua-promo-publisher/releases/latest).
+2. In WordPress open **Plugins → Add New Plugin → Upload Plugin**.
+3. Upload ua-promo-publisher.zip, install and activate.
+4. Open **Promo Publisher** in the WordPress administration menu.
 
-## Freemius / UA Project Manager Pay Box
-No Freemius SDK is bundled. When UA Project Manager is active on the same WordPress site, UA Promo Publisher registers a Pay Box service with slug `ua-promo-publisher`. Configure the Freemius Product ID, Plan ID and Product Secret Key in UA Project Manager → Pay Box → Services. The manager generates or stores the Checkout URL and keeps secret credentials server-side.
+The plugin creates its own database tables on activation. Existing campaign data and settings are stored in the database and are not removed by plugin updates.
 
-The plugin settings page displays the hosted checkout link when the manager reports a configured, enabled service. The shortcode `[ua_promo_publisher_payment]` displays the same payment button on a public page. Configure the Freemius webhook using the endpoint displayed on the plugin settings page:
-`/wp-json/upb/v1/freemius/webhook/{service_id}`
+## Updating
 
-The manager validates signed Freemius webhooks. A successful redirect/checkout return alone is not treated as proof of payment. UA Promo Publisher does not currently gate individual features by license status; this integration exposes the manager's checkout link and leaves payment/license records in UA Project Manager.
+Updates are delivered through GitHub Releases and WordPress's native updater. Open **Dashboard → Updates** or **Plugins**, check for updates and use **Update now**. The settings page also provides a manual GitHub release check.
 
-## Updates
-GitHub Actions packages the plugin as ua-promo-publisher.zip and publishes a versioned release when the plugin version is updated and pushed to main.
+The update package uses the permanent URL:
 
-## UA Project Manager
-This standalone plugin uses its own uapp_ tables and does not modify UA Project Manager. A dedicated synchronization adapter to UPM mailing lists is planned after standalone testing.
+`https://github.com/portallcomua/ua-promo-publisher/releases/latest/download/ua-promo-publisher.zip`
+
+## UA Project Manager mailing integration
+
+When both plugins are active on the same WordPress site, open **UA Project Manager → Розсилки проєктів**. The UA Promo Publisher panel lets an authorized manager select a saved campaign and prefill the mailing name, subject and message. Review the draft, choose the recipient source and send it using Project Manager. The bridge does not send email automatically.
+
+## Publication workflow
+
+1. Add or review destinations under **Promo Publisher → Resources**.
+2. Create a campaign and select the destinations.
+3. Open each destination's submission form and complete any required login, CAPTCHA, moderation or confirmation manually.
+4. Track the result in the campaign history, including the published URL and moderator response.
+
+The plugin does not bypass CAPTCHA, account login, moderation or destination-specific anti-spam rules. Link checks indicate HTTP availability, not whether a site accepts submissions.
+
+## Requirements
+
+- WordPress 6.0+
+- PHP 7.4+
+- Optional: UA Project Manager for Pay Box and mailing integration.
+
+## Author
+
+UAServer — https://uaserver.pp.ua
