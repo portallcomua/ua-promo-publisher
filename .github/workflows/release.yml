@@ -1,43 +1,74 @@
 name: Build and release
+
 on:
   push:
     branches: [main]
     paths:
       - 'ua-promo-publisher.php'
+      - 'README.md'
+      - 'readme.txt'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
+  lint:
+    name: PHP syntax (7.4 and 8.3)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Check PHP syntax
+        run: php -l ua-promo-publisher.php
+
   release:
+    name: Build ZIP and publish GitHub Release
+    needs: lint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Read plugin version
         id: meta
+        shell: bash
         run: |
-          VERSION=$(grep -m1 '^ *\* Version:' ua-promo-publisher.php | sed 's/.*Version: *//')
+          VERSION=$(grep -m1 '^ *\\* Version:' ua-promo-publisher.php | sed 's/.*Version: *//')
           test -n "$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
-      - name: PHP syntax check
-        run: php -l ua-promo-publisher.php
-      - name: Build ZIP
+      - name: Build installable plugin ZIP
+        shell: bash
         run: |
+          rm -rf build ua-promo-publisher.zip
           mkdir -p build/ua-promo-publisher
           cp ua-promo-publisher.php README.md readme.txt build/ua-promo-publisher/
-          cd build && zip -r ../ua-promo-publisher.zip ua-promo-publisher && cd ..
+          cd build
+          zip -r ../ua-promo-publisher.zip ua-promo-publisher
+          cd ..
           unzip -t ua-promo-publisher.zip
       - uses: actions/upload-artifact@v4
         with:
           name: ua-promo-publisher-${{ steps.meta.outputs.version }}
           path: ua-promo-publisher.zip
-      - name: Publish release
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish or update release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: UA Promo Publisher ${{ steps.meta.outputs.version }}
           target_commitish: main
           files: ua-promo-publisher.zip
+          overwrite_files: true
+          fail_on_unmatched_files: true
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
