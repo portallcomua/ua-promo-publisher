@@ -1,60 +1,71 @@
 === UA Promo Publisher ===
 Contributors: uaserver
-Tags: promotion, campaigns, marketing, links, publishing, email
+Tags: publishing, classified-ads, directories, listings, promotion
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Manage promotion resources, run controlled email outreach and track publication results per resource.
+Prepare, submit and track listings on directories, classified boards and relevant communities.
 
 == Description ==
 
-* Resource directory with contact email and contact person.
-* Per-resource and bulk link checks with HTTP code and diagnostic result.
-* Green verified state for successful checks; restricted and failed checks are distinct.
-* Campaign email subject/body with personalization placeholders.
-* WordPress wp_mail() outreach in batches of five, scheduled through WP-Cron.
-* Retry failed email handoffs without resending messages already marked sent.
-* Separate email and publication statuses.
-* Per-resource reports: published, rejected, pending, sent, failed.
-* Published links open in a new browser tab; moderator notes are retained.
+* Create reusable listings with title, description and destination URL.
+* Keep a personal contact email for listings. The field is blank by default and each site owner enters their own address.
+* Manage destinations with category, submission URL, instructions and link diagnostics.
+* Choose a guided/manual submission method or a destination-specific JSON API endpoint.
+* Copy prepared listing content for destinations without a supported API.
+* Send JSON requests only to destinations explicitly configured with a compatible API.
+* Store per-destination submission results and HTTP diagnostics.
+* Track action required, submitted, pending moderation, published, rejected and failed states.
+* Record the real published URL and moderator notes.
 * Ukrainian and English administration interface.
 * Optional UA Project Manager Pay Box checkout integration.
 * GitHub Releases updater through the native WordPress updater.
 
-A successful wp_mail() result confirms handoff to the configured mail transport, not inbox delivery. SMTP is recommended. Use legitimate relevant contacts and comply with privacy, anti-spam and destination rules. CAPTCHA, login, moderation and final publication remain under the user's control.
+The contact email is listing data, not an email marketing or mailing feature. A successful API response means the endpoint accepted the request; it does not prove that a listing is publicly published. Verify the destination page before marking a listing as published. CAPTCHA, login, moderation and destination rules remain under the destination's control.
 
 == Installation ==
 
-1. Upload the ZIP through Plugins > Add New Plugin > Upload Plugin.
-2. Install and activate UA Promo Publisher.
-3. Open Promo Publisher > Resources and add resources/contact addresses.
-4. Create a campaign and review recipients before starting the mailing.
+1. Download the ZIP from GitHub Releases.
+2. In WordPress open Plugins > Add New Plugin > Upload Plugin.
+3. Upload ua-promo-publisher.zip, install and activate.
+4. Open Promo Publisher > Settings and enter your own contact email if you want it included in listings.
+5. Open Promo Publisher > Destinations and review or add the websites where you want to submit listings.
+6. Create a listing, select destinations and use the action shown for each destination.
+
+== Publishing methods ==
+
+Guided/manual: the plugin prepares the title, description, URL and contact email in a copy-ready field and opens the destination submission page. The user completes any required fields and submits the destination's form.
+
+API: use only when the destination documents a compatible JSON endpoint for creating listings. Configure the endpoint URL and optional Bearer token on that destination. The plugin sends title, description, url, contact_email and site_name as JSON. A 2xx response is recorded as Submitted, never automatically as Published.
+
+There is no universal publishing method that works on every external board. Do not configure an ordinary webpage or login URL as an API endpoint.
 
 == Updating ==
 
-Updates are installed through WordPress using GitHub Releases. Existing resources, campaigns and reports are preserved.
+Updates are installed through WordPress using GitHub Releases. Existing destination, listing and report data are preserved.
+
+Stable package URL:
+https://github.com/portallcomua/ua-promo-publisher/releases/latest/download/ua-promo-publisher.zip
 
 == Changelog ==
 
+= 1.3.0 =
+* Rebuilt the workflow around listings and external publishing destinations, not email campaigns.
+* Added a personal contact email setting, blank by default.
+* Added guided/manual preparation and destination-specific JSON API submission modes.
+* Added per-destination submission messages and explicit publication verification.
+* Preserved existing resources and listing records through schema upgrades.
+* Kept Ukrainian/English interface, Pay Box connection and GitHub updater.
+
 = 1.2.0 =
-* Rebuilt the plugin workflow and fixed invalid escaped quotes in SQL queries.
-* Added schema upgrades that preserve existing resources and campaigns.
-* Added contact email/name fields to resources.
-* Added individual and bulk link diagnostics with HTTP status and visible verified state.
-* Added campaign email composition, personalization and a five-message queue batch.
-* Added scheduled continuation and retry of failed email handoffs.
-* Added per-resource email and publication reporting.
-* Added published URL links that open in a new tab and moderator/rejection notes.
-* Kept UA Project Manager code untouched; deeper integration remains a separate next phase.
+* Previous release included email outreach features; this workflow is no longer used.
 
 = 1.1.1 =
-* Improved GitHub Releases updater and added manual update check.
-* Added campaign-to-mailing draft bridge.
-* Hardened destination URL checks and redirect handling.
-* Fixed resource type selection when editing.
+* Improved GitHub Releases updater and manual update check.
 
-= 1.0.4 =
-* Improved Pay Box service lookup.
+== Author ==
+
+UAServer — https://uaserver.pp.ua
