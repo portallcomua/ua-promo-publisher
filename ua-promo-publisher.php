@@ -379,7 +379,8 @@ final class UA_Promo_Publisher {
         if(!in_array($status,$allowed,true)) $status='needs_action';
         $url=esc_url_raw(wp_unslash($_POST['url']??''));
         $reply=sanitize_textarea_field(wp_unslash($_POST['reply']??''));
-        $data=array('status'=>$status,'publication_url'=>$url,'moderator_reply'=>$reply,'updated_at'=>current_time('mysql'));
+        $data=array('status'=>$status,'moderator_reply'=>$reply,'updated_at'=>current_time('mysql'));
+        if($url!=='') $data['publication_url']=$url;
         if($status==='published') $data['published_at']=current_time('mysql');
         $wpdb->update(self::table('items'),$data,array('id'=>$id));
         self::redirect('uapp-campaigns',self::t('Звіт оновлено.','Report updated.'));
