@@ -3,7 +3,7 @@ Contributors: uaserver
 Tags: publishing, classified-ads, directories, listings, promotion
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,6 +51,10 @@ Stable package URL:
 https://github.com/portallcomua/ua-promo-publisher/releases/latest/download/ua-promo-publisher.zip
 
 == Changelog ==
+
+= 1.3.2 =
+* Restored the complete 20-entry predefined destination catalogue from the earlier version.
+* Existing installations are upgraded by adding missing default destinations without deleting or duplicating user entries.
 
 = 1.3.1 =
 * Preserved previously saved publication URLs when editing a report.
