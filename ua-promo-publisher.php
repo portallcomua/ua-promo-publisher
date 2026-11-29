@@ -580,8 +580,8 @@ final class UA_Promo_Publisher {
     }
 
     public static function register_payment_service() {
-        if (!current_user_can('manage_options') || !class_exists('\\\\UAPM\\\\PayBox\\\\UPB_Services')) return;
-        $class = '\\\\UAPM\\\\PayBox\\\\UPB_Services';
+        if (!current_user_can('manage_options') || !class_exists('UAPM\\PayBox\\UPB_Services')) return;
+        $class = 'UAPM\\PayBox\\UPB_Services';
         if (!$class::by_slug('ua-promo-publisher')) {
             $class::register('ua-promo-publisher', 'UA Promo Publisher', array(
                 'service_type'=>'license',
