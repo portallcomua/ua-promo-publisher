@@ -42,7 +42,7 @@ jobs:
         id: meta
         shell: bash
         run: |
-          VERSION=$(grep -m1 '^ *\\* Version:' ua-promo-publisher.php | sed 's/.*Version: *//')
+          VERSION=$(grep -m1 '^ *\* Version:' ua-promo-publisher.php | sed 's/.*Version: *//')
           test -n "$VERSION"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
